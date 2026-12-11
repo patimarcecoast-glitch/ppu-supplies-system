@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Register')}"></head>
+
+<body>
+    <div class="auth-wrap">
+        <div class="auth-card wide">
+            <div class="auth-brand"><img class="logo big" th:src="@{/img/logo.png}" alt="Panpacific University logo">
+                <h1>Panpacific University</h1>
+                <p>School Supplies &amp; Uniform Management System</p>
+            </div>
+            <form class="grid2" th:action="@{/register}" th:object="${form}" method="post">
+                <div><label>Full name *</label><input type="text" th:field="*{fullName}" required><small
+                        th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}" style="color:#a12d2d"></small>
+                </div>
+                <div><label>Email *</label><input type="email" th:field="*{email}" required><small
+                        th:if="${#fields.hasErrors('email')}" th:errors="*{email}" style="color:#a12d2d"></small></div>
+                <div><label>User type *</label><select th:field="*{userType}">
+                        <option value="STUDENT">Student</option>
+                        <option value="FACULTY">Faculty Member</option>
+                        <option value="EMPLOYEE">School Employee</option>
+                    </select></div>
+                <div><label>Department / Office *</label><input type="text" th:field="*{department}" required></div>
+                <div><label>ID number (students)</label><input type="text" th:field="*{idNumber}"></div>
+                <div><label>Course &amp; section (students)</label><input type="text" th:field="*{courseSection}"></div>
+                <div><label>Username *</label><input type="text" th:field="*{username}" required><small
+                        th:if="${#fields.hasErrors('username')}" th:errors="*{username}" style="color:#a12d2d"></small>
+                </div>
+                <div></div>
+                <div><label>Password * (min. 6)</label><input type="password" th:field="*{password}" required><small
+                        th:if="${#fields.hasErrors('password')}" th:errors="*{password}" style="color:#a12d2d"></small>
+                </div>
+                <div><label>Confirm password *</label><input type="password" th:field="*{confirmPassword}"
+                        required><small th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"
+                        style="color:#a12d2d"></small></div>
+                <div class="full"><button class="btn btn-primary btn-block" type="submit">Register</button></div>
+            </form>
+            <p class="muted center">Already registered? <a th:href="@{/login}">Back to login</a></p>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(t)"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title th:text="${t} + ' | Panpacific University'">Page</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<aside class="sidebar" th:fragment="sidebar">
+<div class="brand"><img class="logo" th:src="@{/img/logo.png}" alt="Panpacific University logo"><div><strong>Panpacific University</strong><small>Supplies &amp; Uniform System</small></div></div>
+<nav><a th:each="n : ${nav}" th:href="@{${n[1]}}" th:text="${n[0]}" th:classappend="${#httpServletRequest.requestURI == n[1]} ? 'active'">Link</a>
+<form th:action="@{/logout}" method="post" style="margin:0"><button type="submit" class="nav-logout" style="all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;padding:10px 16px;color:inherit">Logout</button></form></nav></aside>
+<header class="topbar" th:fragment="topbar(t)"><div class="page-title" th:text="${t}">Title</div><div class="who"><span th:text="${me.fullName}">Name</span> <span class="role" th:text="${me.role.label}">Role</span></div></header>
+</body></html>

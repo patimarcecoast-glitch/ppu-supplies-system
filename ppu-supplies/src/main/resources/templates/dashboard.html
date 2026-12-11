@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head(${title})}"></head>
+
+<body>
+    <div class="layout">
+        <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+        <div class="main">
+            <header th:replace="~{fragments/layout :: topbar(${title})}"></header>
+            <main class="content">
+                <div class="cards" th:if="${cards != null}">
+                    <div class="card" th:each="c : ${cards}" th:classappend="${c[0]}"><span class="num"
+                            th:text="${c[1]}">0</span><span class="lbl" th:text="${c[2]}">Label</span></div>
+                </div>
+                <div class="panel">
+                    <div class="panel-head">
+                        <h3>Welcome, <span th:text="${me.fullName}">User</span></h3>
+                    </div>
+                    <p style="padding:0 16px 16px">Signed in as <strong th:text="${me.role.label}">Role</strong>.
+                        Modules for this role are added in the next phases.</p>
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+
+</html>
