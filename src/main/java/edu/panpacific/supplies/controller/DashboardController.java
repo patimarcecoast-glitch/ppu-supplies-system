@@ -10,14 +10,14 @@ import java.util.List;
 /** Dashboards read live counts from MySQL. */
 @Controller
 public class DashboardController {
-  private final UserRepository users; private final RequestService svc;
-  public DashboardController(UserRepository u,RequestService s){users=u;svc=s;}
+  private final UserRepository users; private final RequestService svc; private final edu.panpacific.supplies.service.PassService passes;
+  public DashboardController(UserRepository u,RequestService s,edu.panpacific.supplies.service.PassService p){users=u;svc=s;passes=p;}
   private long uid(Authentication a){ return users.findByUsername(a.getName()).orElseThrow().getId(); }
   private String page(Model m,Object cards,List<?> recent,String base){ m.addAttribute("title","Dashboard"); m.addAttribute("cards",cards); m.addAttribute("recent",recent==null?null:recent.subList(0,Math.min(5,recent.size()))); m.addAttribute("base",base); return "dashboard"; }
   @GetMapping("/student/dashboard") String student(Authentication a,Model m){ long id=uid(a); return page(m,svc.cards("student",id),svc.requests(id,null,null),"/student"); }
   @GetMapping("/officer/dashboard") String officer(Model m){ return page(m,svc.cards("officer",null),svc.requests(null,null,null),"/officer"); }
   @GetMapping("/head/dashboard") String head(Model m){ return page(m,svc.cards("head",null),svc.requests(null,List.of("Endorsed"),null),"/head"); }
-  @GetMapping("/guard/dashboard") String guard(Model m){ return page(m,null,null,"/guard"); }
+  @GetMapping("/guard/dashboard") String guard(Model m){ return page(m,passes.cards(),null,"/guard"); }
   @GetMapping("/admin/dashboard") String admin(Model m){
     return page(m,List.of(new Object[]{"c-blue",users.count(),"Total Users"},new Object[]{"c-green",users.countByActive(true),"Active Accounts"},new Object[]{"c-red",users.countByActive(false),"Deactivated Accounts"},
       new Object[]{"c-teal",users.countByRole(Role.STUDENT),"Students"},new Object[]{"c-indigo",users.countByRole(Role.FACULTY),"Faculty"},new Object[]{"c-amber",users.countByRole(Role.EMPLOYEE),"Employees"}),null,"/admin"); }

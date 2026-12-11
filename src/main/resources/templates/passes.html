@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="en" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments/layout :: head(${title})}"></head><body><div class="layout"><aside th:replace="~{fragments/layout :: sidebar}"></aside><div class="main"><header th:replace="~{fragments/layout :: topbar(${title})}"></header><main class="content"><div th:replace="~{fragments/layout :: flash}"></div>
+<div class="panel"><div class="panel-head"><h3 th:text="${title}">Passes</h3></div>
+<form method="get" class="actions" style="padding:0 16px 12px" th:if="${filters}"><input name="q" th:value="${q}" placeholder="Pass no. or student"><select name="status"><option value="">All statuses</option>
+<option th:each="s : ${ {'Pending','Approved','Active','Expired','Rejected','Revoked'} }" th:value="${s}" th:text="${s}" th:selected="${s == status}"></option></select><button class="btn btn-sm" type="submit">Filter</button></form>
+<div class="table-wrap"><table><tr><th>Pass no.</th><th>Student</th><th>Date needed</th><th>Valid</th><th>Status</th><th></th></tr>
+<tr th:each="r : ${rows}"><td th:text="${r.passNo} ?: '—'"></td><td th:text="${r.student}"></td><td th:text="${#dates.format(r.neededDate,'yyyy-MM-dd')}"></td>
+<td th:text="${r.validFrom != null} ? ${#dates.format(r.validFrom,'yyyy-MM-dd')} + ' to ' + ${#dates.format(r.validUntil,'yyyy-MM-dd')} : '—'"></td>
+<td><span class="badge" th:classappend="'b-' + ${#strings.toLowerCase(r.status)}" th:text="${r.status}"></span></td><td><a class="btn btn-sm" th:href="@{${base} + '/passes/' + ${r.id}}">Open</a></td></tr>
+<tr th:if="${#lists.isEmpty(rows)}"><td colspan="6" class="muted">Nothing here yet.</td></tr></table></div></div>
+</main></div></div></body></html>

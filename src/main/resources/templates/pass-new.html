@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="en" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments/layout :: head(${title})}"></head><body><div class="layout"><aside th:replace="~{fragments/layout :: sidebar}"></aside><div class="main"><header th:replace="~{fragments/layout :: topbar(${title})}"></header><main class="content"><div th:replace="~{fragments/layout :: flash}"></div>
+<div class="panel"><div class="panel-head"><h3>Request a Temporary Uniform Pass</h3></div>
+<form style="padding:0 16px 16px" th:action="@{/student/pass/new}" method="post"><label>Date needed *</label><input type="date" name="neededDate" required>
+<label>Reason for not wearing the required uniform *</label><textarea name="reason" rows="4" required></textarea>
+<div class="actions" style="margin-top:12px"><button class="btn btn-primary" type="submit">Submit Request</button><a class="btn" th:href="@{/student/passes}">Cancel</a></div></form></div>
+</main></div></div></body></html>

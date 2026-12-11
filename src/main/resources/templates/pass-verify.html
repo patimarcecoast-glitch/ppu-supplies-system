@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="en" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments/layout :: head(${title})}"></head><body><div class="layout"><aside th:replace="~{fragments/layout :: sidebar}"></aside><div class="main"><header th:replace="~{fragments/layout :: topbar(${title})}"></header><main class="content"><div th:replace="~{fragments/layout :: flash}"></div>
+<div class="panel"><div class="panel-head"><h3>Verify a Temporary Pass</h3></div>
+<form method="get" class="actions" style="padding:0 16px 16px" th:action="@{${verifyUrl}}"><input name="no" th:value="${no}" placeholder="e.g. TP-000001" required><button class="btn btn-primary" type="submit">Verify</button></form></div>
+<div class="panel" th:if="${searched}"><div class="panel-head"><h3>Result</h3></div><div style="padding:0 16px 16px">
+<p th:if="${p == null}"><span class="badge b-not-found">Not found</span> No pass with that number exists.</p>
+<div th:if="${p != null}"><p><span class="badge" th:classappend="'b-' + ${#strings.toLowerCase(p.status)}" th:text="${p.status}"></span> <strong th:text="${p.passNo}"></strong></p>
+<p><strong>Student:</strong> <span th:text="${p.student}"></span> <span th:text="${p.course}"></span></p><p><strong>Valid:</strong> <span th:text="${#dates.format(p.validFrom,'yyyy-MM-dd')} + ' to ' + ${#dates.format(p.validUntil,'yyyy-MM-dd')}"></span></p>
+<p th:if="${p.status == 'Active'}">This pass is valid today.</p><p th:unless="${p.status == 'Active'}">This pass is <strong>not</strong> valid today.</p></div></div></div>
+</main></div></div></body></html>

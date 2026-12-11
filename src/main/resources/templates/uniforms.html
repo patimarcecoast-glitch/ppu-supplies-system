@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="en" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments/layout :: head(${title})}"></head><body><div class="layout"><aside th:replace="~{fragments/layout :: sidebar}"></aside><div class="main"><header th:replace="~{fragments/layout :: topbar(${title})}"></header><main class="content"><div th:replace="~{fragments/layout :: flash}"></div>
+<div class="panel"><div class="panel-head"><h3>Add Category / Uniform</h3></div>
+<form class="grid2" style="padding:0 16px 8px" th:action="@{/officer/uniforms/category}" method="post"><div><label>New category</label><input name="name" required></div><div class="actions" style="align-items:end"><button class="btn btn-sm" type="submit">Add Category</button></div></form>
+<form class="grid2" style="padding:0 16px 16px" th:action="@{/officer/uniforms/save}" method="post"><div><label>Uniform name *</label><input name="name" required></div>
+<div><label>Category *</label><select name="categoryId" required><option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}"></option></select></div>
+<div class="full"><label>Description</label><input name="description"></div><div class="full actions"><button class="btn btn-primary" type="submit">Add Uniform</button></div></form></div>
+<div class="panel"><div class="panel-head"><h3>Stock-In (adds to existing size)</h3></div>
+<form class="grid2" style="padding:0 16px 16px" th:action="@{/officer/uniforms/stock}" method="post">
+<div><label>Uniform *</label><select name="uniformId" required><option th:each="u : ${uniforms}" th:value="${u.id}" th:text="${u.name}"></option></select></div>
+<div><label>Size * (S, M, L, XL…)</label><input name="size" required></div><div><label>Quantity *</label><input type="number" min="1" name="quantity" required></div>
+<div class="actions" style="align-items:end"><button class="btn btn-primary" type="submit">Add Stock</button></div></form></div>
+<div class="panel"><div class="panel-head"><h3>Uniforms</h3></div><div class="table-wrap"><table><tr><th>Uniform</th><th>Category</th><th>Total stock</th></tr>
+<tr th:each="u : ${uniforms}"><td th:text="${u.name}"></td><td th:text="${u.category}"></td><td th:text="${u.total}"></td></tr><tr th:if="${#lists.isEmpty(uniforms)}"><td colspan="3" class="muted">No uniforms yet.</td></tr></table></div></div>
+<div class="panel"><div class="panel-head"><h3>Stock by Size</h3></div><div class="table-wrap"><table><tr><th>Uniform</th><th>Size</th><th>Quantity</th><th>Status</th></tr>
+<tr th:each="s : ${stock}"><td th:text="${s.uniform}"></td><td th:text="${s.size}"></td><td th:text="${s.quantity}"></td><td><span class="badge b-rejected" th:if="${s.quantity <= 5}">Low stock</span><span class="badge b-approved" th:unless="${s.quantity <= 5}">In stock</span></td></tr>
+<tr th:if="${#lists.isEmpty(stock)}"><td colspan="4" class="muted">No stock recorded.</td></tr></table></div></div>
+</main></div></div></body></html>

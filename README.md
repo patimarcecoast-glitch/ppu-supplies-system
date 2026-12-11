@@ -8,3 +8,9 @@
 Run `database/02_phase2_requests.sql` in MySQL Workbench after the Phase 1 script.
 Workflow: requester submits → Supplies Officer endorses/rejects → Head of Administration approves/rejects → Officer releases (stock deducted, receipt generated).
 Statuses used: Pending, Endorsed, Approved (ready for release), Rejected, Released.
+
+## Phase 3 – uniforms & temporary passes
+Run `database/03_phase3_uniforms_passes.sql` in MySQL Workbench.
+Officer: Uniforms (categories, uniforms, stock-in by size), Uniform Issuance, read-only Temporary Passes and Verify Pass.
+Authorized Personnel (`guard`): review passes (approve with validity dates → pass no. `TP-000001`, or reject), revoke, active passes, verify, history, reports.
+Pass status Active/Expired is computed from the validity dates.

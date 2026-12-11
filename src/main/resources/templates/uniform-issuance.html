@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="en" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments/layout :: head(${title})}"></head><body><div class="layout"><aside th:replace="~{fragments/layout :: sidebar}"></aside><div class="main"><header th:replace="~{fragments/layout :: topbar(${title})}"></header><main class="content"><div th:replace="~{fragments/layout :: flash}"></div>
+<div class="panel"><div class="panel-head"><h3>Issue Uniform to Student</h3></div>
+<form class="grid2" style="padding:0 16px 16px" th:action="@{/officer/uniform-issuance}" method="post">
+<div><label>Student *</label><select name="studentId" required><option th:each="s : ${students}" th:value="${s.id}" th:text="${s.name} + (${s.idNumber} != null ? ' (' + ${s.idNumber} + ')' : '')"></option></select></div>
+<div><label>Uniform &amp; size *</label><select name="stockId" required><option th:each="s : ${stock}" th:if="${s.quantity > 0}" th:value="${s.id}" th:text="${s.uniform} + ' – ' + ${s.size} + ' (' + ${s.quantity} + ' left)'"></option></select></div>
+<div><label>Quantity *</label><input type="number" min="1" name="quantity" value="1" required></div><div><label>Remarks</label><input name="remarks"></div>
+<div class="full actions"><button class="btn btn-primary" type="submit">Issue Uniform</button></div></form></div>
+<div class="panel"><div class="panel-head"><h3>Issuance History</h3></div><div class="table-wrap"><table><tr><th>Date</th><th>Student</th><th>Uniform</th><th>Size</th><th>Qty</th><th>Issued by</th></tr>
+<tr th:each="i : ${issuances}"><td th:text="${#dates.format(i.issuedAt,'yyyy-MM-dd HH:mm')}"></td><td th:text="${i.student}"></td><td th:text="${i.uniform}"></td><td th:text="${i.size}"></td><td th:text="${i.quantity}"></td><td th:text="${i.officer}"></td></tr>
+<tr th:if="${#lists.isEmpty(issuances)}"><td colspan="6" class="muted">No uniforms issued yet.</td></tr></table></div></div>
+</main></div></div></body></html>

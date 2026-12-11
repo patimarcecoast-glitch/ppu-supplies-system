@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="en" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments/layout :: head(${title})}"></head><body><div class="layout"><aside th:replace="~{fragments/layout :: sidebar}"></aside><div class="main"><header th:replace="~{fragments/layout :: topbar(${title})}"></header><main class="content"><div th:replace="~{fragments/layout :: flash}"></div>
+<style th:replace="~{fragments/layout :: printcss}"></style>
+<div class="panel"><div class="panel-head"><h3>Temporary Pass <span th:text="${p.passNo} ?: '(not yet issued)'"></span></h3><span class="badge" th:classappend="'b-' + ${#strings.toLowerCase(p.status)}" th:text="${p.status}"></span></div>
+<div style="padding:0 16px 16px"><p><strong>Student:</strong> <span th:text="${p.student}"></span> <span th:if="${p.idNumber != null}" th:text="'(' + ${p.idNumber} + ')'"></span> <span th:text="${p.course}"></span></p>
+<p><strong>Date needed:</strong> <span th:text="${#dates.format(p.neededDate,'yyyy-MM-dd')}"></span></p><p><strong>Reason:</strong> <span th:text="${p.reason}"></span></p>
+<p th:if="${p.validFrom != null}"><strong>Valid:</strong> <span th:text="${#dates.format(p.validFrom,'yyyy-MM-dd')} + ' to ' + ${#dates.format(p.validUntil,'yyyy-MM-dd')}"></span></p>
+<p th:if="${p.reviewer != null}"><strong>Reviewed by:</strong> <span th:text="${p.reviewer}"></span> — <em th:text="${p.reviewRemarks}"></em></p>
+<p th:if="${p.revokeReason != null}"><strong>Revoked:</strong> <span th:text="${p.revokeReason}"></span></p>
+<div class="actions no-print" th:if="${p.status == 'Active' or p.status == 'Approved'}"><button class="btn btn-primary" type="button" onclick="window.print()">Print Pass</button></div></div></div>
+<div class="panel no-print" th:if="${base == '/guard' and p.status == 'Pending'}"><div class="panel-head"><h3>Review</h3></div>
+<form class="grid2" style="padding:0 16px 16px" th:action="@{/guard/passes/{id}/review(id=${p.id})}" method="post"><div><label>Valid from</label><input type="date" name="validFrom"></div><div><label>Expires on</label><input type="date" name="validUntil"></div>
+<div class="full"><label>Remarks (required when rejecting)</label><textarea name="remarks" rows="2"></textarea></div>
+<div class="full actions"><button class="btn btn-primary" name="action" value="approve" type="submit">Approve &amp; Generate Pass No.</button><button class="btn" name="action" value="reject" type="submit">Reject</button></div></form></div>
+<div class="panel no-print" th:if="${base == '/guard' and (p.status == 'Active' or p.status == 'Approved')}"><div class="panel-head"><h3>Revoke Pass</h3></div>
+<form style="padding:0 16px 16px" th:action="@{/guard/passes/{id}/revoke(id=${p.id})}" method="post"><label>Reason *</label><input name="reason" required><div class="actions" style="margin-top:10px"><button class="btn" type="submit" onclick="return confirm('Revoke this pass?')">Revoke</button></div></form></div>
+<div class="actions no-print"><a class="btn" th:href="@{${base} + (${base} == '/student' ? '/passes' : (${base} == '/guard' ? '/pass-history' : '/passes'))}">Back</a></div>
+</main></div></div></body></html>
