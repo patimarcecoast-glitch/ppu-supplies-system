@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="en" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments/layout :: head(${title})}"></head><body><div class="layout"><aside th:replace="~{fragments/layout :: sidebar}"></aside><div class="main"><header th:replace="~{fragments/layout :: topbar(${title})}"></header><main class="content"><div th:replace="~{fragments/layout :: flash}"></div>
+<style th:replace="~{fragments/layout :: printcss}"></style>
+<div class="panel"><div class="panel-head"><h3>Release Receipt <span th:text="${rc.receiptNo}"></span></h3></div><div style="padding:0 16px 16px">
+<p><strong>Request:</strong> <span th:text="${rc.requestNo}"></span></p><p><strong>Requester:</strong> <span th:text="${rc.requester}"></span></p><p><strong>Received by:</strong> <span th:text="${rc.receivedBy}"></span></p>
+<p><strong>Released by:</strong> <span th:text="${rc.releasedBy}"></span> on <span th:text="${#dates.format(rc.releasedAt,'yyyy-MM-dd HH:mm')}"></span></p>
+<div class="table-wrap"><table><tr><th>Supply</th><th>Requested</th><th>Released</th></tr><tr th:each="i : ${items}"><td th:text="${i.name}"></td><td th:text="${i.requested}"></td><td th:text="${i.released}"></td></tr></table></div>
+<div class="actions no-print" style="margin-top:12px"><button class="btn btn-primary" onclick="window.print()" type="button">Print</button><a class="btn" th:href="@{${base} + '/requests/' + ${rc.requestId}}">Back</a></div></div></div>
+</main></div></div></body></html>

@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="en" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments/layout :: head(${title})}"></head><body><div class="layout"><aside th:replace="~{fragments/layout :: sidebar}"></aside><div class="main"><header th:replace="~{fragments/layout :: topbar(${title})}"></header><main class="content"><div th:replace="~{fragments/layout :: flash}"></div>
+<div class="panel"><div class="panel-head"><h3 th:text="${title}">Requests</h3></div>
+<form method="get" class="actions" style="padding:0 16px 12px" th:if="${filters}"><input name="q" th:value="${q}" placeholder="Request no. or requester"><select name="status"><option value="">All statuses</option><option th:each="s : ${ {'Pending','Endorsed','Approved','Rejected','Released'} }" th:value="${s}" th:text="${s}" th:selected="${s == status}"></option></select><button class="btn btn-sm" type="submit">Filter</button></form>
+<div class="table-wrap"><table><tr><th>Request</th><th>Requester</th><th>Items</th><th>Date</th><th>Status</th><th></th></tr>
+<tr th:each="r : ${rows}"><td th:text="${r.requestNo}"></td><td th:text="${r.requester}"></td><td th:text="${r.itemCount}"></td><td th:text="${#dates.format(r.createdAt,'yyyy-MM-dd')}"></td>
+<td><span class="badge" th:classappend="'b-' + ${#strings.toLowerCase(r.status)}" th:text="${r.status}"></span></td>
+<td><a class="btn btn-sm btn-primary" th:if="${action == 'release'}" th:href="@{/officer/release/{id}(id=${r.id})}">Release</a><a class="btn btn-sm" th:unless="${action == 'release'}" th:href="@{${base} + '/requests/' + ${r.id}}">Open</a></td></tr>
+<tr th:if="${#lists.isEmpty(rows)}"><td colspan="6" class="muted">Nothing here yet.</td></tr></table></div></div>
+</main></div></div></body></html>

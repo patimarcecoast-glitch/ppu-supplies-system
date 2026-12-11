@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="en" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments/layout :: head(${title})}"></head><body><div class="layout"><aside th:replace="~{fragments/layout :: sidebar}"></aside><div class="main"><header th:replace="~{fragments/layout :: topbar(${title})}"></header><main class="content"><div th:replace="~{fragments/layout :: flash}"></div>
+<div class="panel"><div class="panel-head"><h3 th:text="${e == null} ? 'Add Category' : 'Edit Category'">Add Category</h3></div>
+<form class="grid2" style="padding:0 16px 16px" th:action="@{/officer/categories/save}" method="post"><input type="hidden" name="id" th:value="${e?.id}">
+<div><label>Name *</label><input name="name" th:value="${e?.name}" required></div><div><label>Description</label><input name="description" th:value="${e?.description}"></div>
+<div class="full actions"><button class="btn btn-primary" type="submit">Save</button><a class="btn" th:if="${e != null}" th:href="@{/officer/categories}">Cancel</a></div></form></div>
+<div class="panel"><div class="panel-head"><h3>Categories</h3></div><div class="table-wrap"><table><tr><th>Name</th><th>Description</th><th>Supplies</th><th></th></tr>
+<tr th:each="c : ${categories}"><td th:text="${c.name}"></td><td th:text="${c.description}"></td><td th:text="${c.supplyCount}"></td>
+<td><div class="actions"><a class="btn btn-sm" th:href="@{/officer/categories(edit=${c.id})}">Edit</a><form th:action="@{/officer/categories/{id}/delete(id=${c.id})}" method="post" onsubmit="return confirm('Delete this category?')"><button class="btn btn-sm" type="submit">Delete</button></form></div></td></tr></table></div></div>
+</main></div></div></body></html>

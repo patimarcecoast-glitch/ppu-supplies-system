@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="en" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments/layout :: head(${title})}"></head><body><div class="layout"><aside th:replace="~{fragments/layout :: sidebar}"></aside><div class="main"><header th:replace="~{fragments/layout :: topbar(${title})}"></header><main class="content"><div th:replace="~{fragments/layout :: flash}"></div>
+<div class="panel"><div class="panel-head"><h3 th:text="${r.requestNo}">REQ</h3><span class="badge" th:classappend="'b-' + ${#strings.toLowerCase(r.status)}" th:text="${r.status}"></span></div>
+<div style="padding:0 16px 16px"><p><strong>Requester:</strong> <span th:text="${r.requester}"></span> (<span th:text="${r.email}"></span>)</p><p><strong>Date:</strong> <span th:text="${#dates.format(r.createdAt,'yyyy-MM-dd HH:mm')}"></span></p><p><strong>Purpose:</strong> <span th:text="${r.purpose}"></span></p></div></div>
+<div class="panel"><div class="panel-head"><h3>Requested Supplies</h3></div><div class="table-wrap"><table><tr><th>Supply</th><th>Requested</th><th>Released</th><th>Current stock</th></tr>
+<tr th:each="i : ${items}"><td th:text="${i.name}"></td><td th:text="${i.requested} + ' ' + ${i.unit}"></td><td th:text="${i.released}"></td><td th:text="${i.stock}"></td></tr></table></div></div>
+<div class="panel"><div class="panel-head"><h3>Approval Trail</h3></div><div style="padding:0 16px 16px">
+<p>1. Submitted by <strong th:text="${r.requester}"></strong> on <span th:text="${#dates.format(r.createdAt,'yyyy-MM-dd HH:mm')}"></span></p>
+<p th:if="${r.officerName != null}">2. Supplies Officer <strong th:text="${r.officerName}"></strong> on <span th:text="${#dates.format(r.officerAt,'yyyy-MM-dd HH:mm')}"></span> — <span th:text="${r.rejectedBy == 'Supplies Officer'} ? 'Rejected' : 'Endorsed'"></span>: <em th:text="${r.officerRemarks}"></em></p>
+<p th:if="${r.headName != null}">3. Head of Administration <strong th:text="${r.headName}"></strong> on <span th:text="${#dates.format(r.headAt,'yyyy-MM-dd HH:mm')}"></span> — <span th:text="${r.rejectedBy == 'Head of Administration'} ? 'Rejected' : 'Approved'"></span>: <em th:text="${r.headRemarks}"></em></p>
+<p th:if="${r.officerName == null}" class="muted">Waiting for Supplies Officer review.</p></div></div>
+<div class="panel" th:if="${base == '/officer' and r.status == 'Pending'}"><div class="panel-head"><h3>Review</h3></div>
+<form style="padding:0 16px 16px" th:action="@{/officer/requests/{id}/review(id=${r.id})}" method="post"><label>Remarks (required when rejecting)</label><textarea name="remarks" rows="2"></textarea>
+<div class="actions" style="margin-top:10px"><button class="btn btn-primary" name="action" value="endorse" type="submit">Endorse to Head</button><button class="btn" name="action" value="reject" type="submit">Reject</button></div></form></div>
+<div class="panel" th:if="${base == '/head' and r.status == 'Endorsed'}"><div class="panel-head"><h3>Final Decision</h3></div>
+<form style="padding:0 16px 16px" th:action="@{/head/requests/{id}/decide(id=${r.id})}" method="post"><label>Remarks (required when rejecting)</label><textarea name="remarks" rows="2"></textarea>
+<div class="actions" style="margin-top:10px"><button class="btn btn-primary" name="action" value="approve" type="submit">Approve</button><button class="btn" name="action" value="reject" type="submit">Reject</button></div></form></div>
+<div class="actions"><a class="btn btn-primary" th:if="${base == '/officer' and r.status == 'Approved'}" th:href="@{/officer/release/{id}(id=${r.id})}">Open Release Form</a>
+<a class="btn btn-primary" th:if="${r.status == 'Released' and base != '/head'}" th:href="@{${base} + '/receipt/' + ${r.id}}">View Receipt</a><a class="btn" th:href="@{${base} + (${base} == '/student' ? '/requests' : (${base} == '/head' ? '/pending' : '/requests'))}">Back</a></div>
+</main></div></div></body></html>

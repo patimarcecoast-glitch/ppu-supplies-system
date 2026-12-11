@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="en" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments/layout :: head(${title})}"></head><body><div class="layout"><aside th:replace="~{fragments/layout :: sidebar}"></aside><div class="main"><header th:replace="~{fragments/layout :: topbar(${title})}"></header><main class="content"><div th:replace="~{fragments/layout :: flash}"></div>
+<div class="panel"><div class="panel-head"><h3>Submit a Supply Request</h3></div>
+<form style="padding:0 16px 16px" th:action="@{/student/request/new}" method="post"><label>Purpose *</label><textarea name="purpose" rows="3" required></textarea>
+<p class="muted">Enter a quantity for each supply you need (leave blank for none).</p>
+<div class="table-wrap"><table><tr><th>Supply</th><th>Category</th><th>Available</th><th>Quantity</th></tr>
+<tr th:each="s : ${supplies}"><td th:text="${s.name}"></td><td th:text="${s.category}"></td><td th:text="${s.quantity} + ' ' + ${s.unit}"></td><td><input type="number" min="0" th:name="'qty_' + ${s.id}" style="width:90px"></td></tr></table></div>
+<div class="actions" style="margin-top:12px"><button class="btn btn-primary" type="submit">Submit Request</button></div></form></div>
+</main></div></div></body></html>

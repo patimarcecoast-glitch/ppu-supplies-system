@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="en" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments/layout :: head('Login')}"></head>
+<body><div class="auth-wrap"><div class="auth-card"><div class="auth-brand"><img class="logo big" th:src="@{/img/logo.png}" alt="Panpacific University logo"><h1>Panpacific University</h1><p>School Supplies &amp; Uniform Management System</p></div>
+<p class="muted center" style="color:#a12d2d" th:if="${param.error}">Invalid username or password, or the account is deactivated.</p>
+<p class="muted center" th:if="${param.logout}">You have been logged out.</p>
+<p class="muted center" th:if="${param.registered}">Registration successful. You can now sign in.</p>
+<form th:action="@{/login}" method="post"><label>Username</label><input name="username" required autofocus><label>Password</label><input type="password" name="password" required>
+<button class="btn btn-primary btn-block" type="submit">Sign in</button></form>
+<p class="muted center">New student, faculty or employee? <a th:href="@{/register}">Create an account</a></p></div></div></body></html>
