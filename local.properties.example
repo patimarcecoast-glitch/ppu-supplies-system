@@ -1,0 +1,4 @@
+# Copy this file to "local.properties" (same folder as pom.xml) and put your real MySQL login here.
+# local.properties is listed in .gitignore, so Git will never upload it.
+spring.datasource.username=root
+spring.datasource.password=YOUR_MYSQL_PASSWORD

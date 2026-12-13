@@ -7,3 +7,5 @@ target/
 .settings/
 *.log
 application-local.properties
+
+local.properties
