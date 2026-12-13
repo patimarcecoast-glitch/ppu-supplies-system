@@ -79,3 +79,5 @@ dl.info{display:grid;grid-template-columns:180px 1fr;gap:6px 14px;margin:0}dl.in
 @media print{body{background:#fff}.sidebar,.topbar,.no-print,.btn,.alert,form{display:none!important}.content{padding:0;max-width:none}.panel,.doc,.pass-card{box-shadow:none;border-color:#999}.pass-card{filter:none}th{background:#eee!important}}
 body.print-view .sidebar,body.print-view .topbar,body.print-view .no-print{display:none}
 body.print-view .layout{display:block}
+
+.logout-form{margin:0}.nav-logout{font-family:inherit;line-height:inherit;appearance:none;-webkit-appearance:none}

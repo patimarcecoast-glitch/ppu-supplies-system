@@ -15,5 +15,5 @@
 <form style="padding:0 16px 16px" th:action="@{/head/requests/{id}/decide(id=${r.id})}" method="post"><label>Remarks (required when rejecting)</label><textarea name="remarks" rows="2"></textarea>
 <div class="actions" style="margin-top:10px"><button class="btn btn-primary" name="action" value="approve" type="submit">Approve</button><button class="btn" name="action" value="reject" type="submit">Reject</button></div></form></div>
 <div class="actions"><a class="btn btn-primary" th:if="${base == '/officer' and r.status == 'Approved'}" th:href="@{/officer/release/{id}(id=${r.id})}">Open Release Form</a>
-<a class="btn btn-primary" th:if="${r.status == 'Released' and base != '/head'}" th:href="@{${base} + '/receipt/' + ${r.id}}">View Receipt</a><a class="btn" th:href="@{${base} + (${base} == '/student' ? '/requests' : (${base} == '/head' ? '/pending' : '/requests'))}">Back</a></div>
+<a class="btn btn-primary" th:if="${r.status == 'Released' and base != '/head'}" th:href="@{${base} + '/receipt/' + ${r.id}}">View Receipt</a><a class="btn" th:href="${base == '/head'} ? @{/head/pending} : @{${base} + '/requests'}">Back</a></div>
 </main></div></div></body></html>
