@@ -37,6 +37,9 @@ public class PassService {
     if(db.update("UPDATE temporary_passes SET status='Revoked',revoke_reason=?,reviewed_by=? WHERE id=? AND status='Approved' AND CURDATE()<=valid_until",reason,guardId,id)==0) throw new IllegalArgumentException("Only an approved, unexpired pass can be revoked."); }
   public List<Map<String,Object>> counts(LocalDate from,LocalDate to){
     return db.queryForList("SELECT t.status,COUNT(*) AS total FROM ("+SEL+") t WHERE DATE(t.createdAt) BETWEEN ? AND ? GROUP BY t.status ORDER BY t.status",from==null?LocalDate.of(2000,1,1):from,to==null?LocalDate.of(2999,12,31):to); }
+  public List<Object[]> summaryCards(){
+    Map<String,Long> m=new HashMap<>(); counts(null,null).forEach(r->m.put((String)r.get("status"),((Number)r.get("total")).longValue()));
+    return List.of(new Object[]{"c-amber",m.getOrDefault("Pending",0L),"Pending Passes"},new Object[]{"c-green",m.getOrDefault("Active",0L),"Active Passes"}); }
   public List<Object[]> cards(){
     Map<String,Long> m=new HashMap<>(); counts(null,null).forEach(r->m.put((String)r.get("status"),((Number)r.get("total")).longValue()));
     String[][] d={{"Pending","c-amber"},{"Active","c-green"},{"Approved","c-blue"},{"Expired","c-indigo"},{"Rejected","c-red"},{"Revoked","c-red"}};
