@@ -21,7 +21,7 @@ public class DashboardController {
   @GetMapping("/head/dashboard") String head(Model m){ return page(m,svc.cards("head",null),svc.requests(null,List.of("Endorsed"),null),"/head"); }
   @GetMapping("/guard/dashboard") String guard(Model m){
     m.addAttribute("note","Temporary pass review, verification, revoking and reports are handled by the Supplies Officer. No tasks are assigned to this role at the moment.");
-    return page(m,null,null,"/guard"); }
+    return page(m,passes.summaryCards().subList(1,2),null,"/guard"); }
   @GetMapping("/admin/dashboard") String admin(Model m){
     return page(m,List.of(new Object[]{"c-blue",users.count(),"Total Users"},new Object[]{"c-green",users.countByActive(true),"Active Accounts"},new Object[]{"c-red",users.countByActive(false),"Deactivated Accounts"},
       new Object[]{"c-teal",users.countByRole(Role.STUDENT),"Students"},new Object[]{"c-indigo",users.countByRole(Role.FACULTY),"Faculty"},new Object[]{"c-amber",users.countByRole(Role.EMPLOYEE),"Employees"}),null,"/admin"); }

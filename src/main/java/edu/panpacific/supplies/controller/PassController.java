@@ -24,7 +24,7 @@ public class PassController {
   private final PassService svc; private final UserRepository users;
   public PassController(PassService s,UserRepository u){svc=s;users=u;}
   private long uid(Authentication a){ return users.findByUsername(a.getName()).orElseThrow().getId(); }
-  private String base(HttpServletRequest r){ return r.getRequestURI().startsWith("/officer")?"/officer":"/student"; }
+  private String base(HttpServletRequest r){ String p=r.getRequestURI(); return p.startsWith("/officer")?"/officer":p.startsWith("/guard")?"/guard":"/student"; }
   private String list(Model m,String title,String base,List<Map<String,Object>> rows,boolean filters,String q,String status){
     m.addAttribute("title",title); m.addAttribute("base",base); m.addAttribute("rows",rows); m.addAttribute("filters",filters); m.addAttribute("q",q); m.addAttribute("status",status); return "passes"; }
   private String fail(RedirectAttributes ra,String to,IllegalArgumentException e){ ra.addFlashAttribute("err",e.getMessage()); return "redirect:"+to; }
@@ -43,10 +43,14 @@ public class PassController {
   @GetMapping({"/officer/pass-history","/officer/passes"})
   String history(@RequestParam(required=false) String status,@RequestParam(required=false) String q,Model m){ return list(m,"Pass History","/officer",svc.list(null,status,q),true,q,status); }
 
+  // ---- Authorized Personnel (guard): read-only list of approved / active passes ----
+  @GetMapping({"/guard/passes","/guard/pass-history"})
+  String guardList(Model m){ return list(m,"Temporary Passes","/guard",svc.listIssued(),false,null,null); }
+
   // ---- Pass detail (student sees only their own; officer sees any) ----
-  @GetMapping({"/student/passes/{id}","/officer/passes/{id}"})
+  @GetMapping({"/student/passes/{id}","/officer/passes/{id}","/guard/passes/{id}"})
   String detail(@PathVariable long id,HttpServletRequest req,Authentication a,Model m){
-    String b=base(req); var p=svc.get(id,b.equals("/student")?uid(a):null); if(p==null) throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+    String b=base(req); var p=svc.get(id,b.equals("/student")?uid(a):null); if(p==null || (b.equals("/guard") && !("Approved".equals(p.get("status")) || "Active".equals(p.get("status"))))) throw new ResponseStatusException(HttpStatus.NOT_FOUND);
     m.addAttribute("p",p); m.addAttribute("base",b); m.addAttribute("title","Temporary Pass"); return "pass-detail"; }
 
   // ---- Supplies Officer: review and revoke ----
